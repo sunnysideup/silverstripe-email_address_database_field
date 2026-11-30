@@ -54,7 +54,7 @@ class EmailAddress extends DBVarchar
     public function getBreakAtSymbol(?bool $obfuscated = false): DBHTMLText
     {
         $encodedString = $this->encodeValue();
-        $value = $obfuscated ? $encodedString : $this->value;
+        $value = $obfuscated ? $encodedString : htmlspecialchars((string) $this->value, ENT_QUOTES);
         $encodedString = str_replace('@', '@<wbr>', (string) $value);
         $var = DBHTMLText::create_field('HTMLText', $encodedString);
         $var->RAW();
@@ -98,7 +98,7 @@ class EmailAddress extends DBVarchar
 
                     break;
                 case 3: // normal
-                    $nowCodeString = $originalString[$i];
+                    $nowCodeString = htmlspecialchars($originalString[$i], ENT_QUOTES);
 
                     break;
                 default:
