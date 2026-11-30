@@ -40,7 +40,6 @@ class EmailAddress extends DBVarchar
     {
         $encodedString = $this->encodeValue($seed);
 
-        /** @var DBHTMLText $var */
         $var = DBHTMLText::create_field('HTMLText', $encodedString);
         $var->RAW();
 
@@ -57,7 +56,6 @@ class EmailAddress extends DBVarchar
         $encodedString = $this->encodeValue();
         $value = $obfuscated ? $encodedString : $this->value;
         $encodedString = str_replace('@', '@<wbr>', (string) $value);
-        /** @var DBHTMLText $var */
         $var = DBHTMLText::create_field('HTMLText', $encodedString);
         $var->RAW();
 
